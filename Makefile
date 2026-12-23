@@ -1,17 +1,18 @@
-app     := complexitty
-src     := src/
-docs    := docs/
-run     := uv run
-sync    := uv sync
-build   := uv build
-publish := uv publish --username=__token__ --keyring-provider=subprocess
-python  := $(run) python
-ruff    := $(run) ruff
-lint    := $(ruff) check
-fmt     := $(ruff) format
-mypy    := $(run) mypy
-mkdocs  := $(run) mkdocs
-spell   := $(run) codespell
+app          := complexitty
+src          := src/
+docs         := docs/
+run          := uv run
+sync         := uv sync
+build        := uv build
+publish      := uv publish --username=__token__ --keyring-provider=subprocess
+python       := $(run) python
+ruff         := $(run) ruff
+lint         := $(ruff) check
+fmt          := $(ruff) format
+mypy         := $(run) mypy
+zensical     := $(run) zensical
+publish-docs := $(run) ghp-import --no-jekyll --push
+spell        := $(run) codespell
 
 ##############################################################################
 # Local "interactive testing" of the code.
@@ -77,16 +78,16 @@ checkall: spellcheck codestyle lint stricttypecheck # Check all the things
 ##############################################################################
 # Documentation.
 .PHONY: docs
-docs: ready			# Generate the system documentation
-	$(mkdocs) build
+docs:                           # Generate the system documentation
+	$(zensical) build
 
 .PHONY: rtfm
-rtfm: ready			# Locally read the library documentation
-	$(mkdocs) serve
+rtfm:                           # Locally read the library documentation
+	$(zensical) serve
 
 .PHONY: publishdocs
-publishdocs: clean-docs ready	# Set up the docs for publishing
-	$(mkdocs) gh-deploy
+publishdocs: clean-docs docs	# Set up the docs for publishing
+	$(publish-docs) site/
 
 ##############################################################################
 # Package/publish.

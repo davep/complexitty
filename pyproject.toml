@@ -69,7 +69,9 @@ dev = [
     "codespell>=2.4.1",
     "mypy>=1.15.0",
     "textual-dev>=1.7.0",
-    "mkdocs-material>=9.6.12",
+    "ghp-import>=2.1.0",
+    "mkdocstrings[python]>=1.0.8",
+    "zensical>=0.1.0",
     "markdown-exec>=1.10.3",
     "ruff>=0.12.9",
 ]
